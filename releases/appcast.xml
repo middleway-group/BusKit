@@ -3,6 +3,18 @@
     <channel>
         <title>BusKit</title>
     <item>
+            <title>0.6.4</title>
+            <pubDate>Wed, 02 Dec 2026 13:59:41 +0000</pubDate>
+            <sparkle:version>604</sparkle:version>
+            <sparkle:shortVersionString>0.6.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li>Azure libraries update</li>
+<li>SwiftUI improvements</li>
+</ul>]]></description>
+            <enclosure url="https://github.com/middleway-group/BusKit/releases/download/v0.6.4/BusKit-0.6.4-arm64.dmg" sparkle:edSignature="ITf4H0Pr3xtucrPFj5bu6v/kFCKXjb3cAFduB2g/AZJVcwzus9x79J2zv6/HKmY3P+Wab5NeDSen6Ndnm4BiDQ==" length="77022933" type="application/octet-stream"/>
+        </item>
+    <item>
             <title>0.6.3</title>
             <pubDate>Sat, 24 Oct 2026 16:29:30 +0000</pubDate>
             <sparkle:version>603</sparkle:version>
@@ -25,17 +37,6 @@
 <li>Updated docs and test coverage</li>
 </ul>]]></description>
             <enclosure url="https://github.com/middleway-group/BusKit/releases/download/v0.6.2/BusKit-0.6.2-arm64.dmg" sparkle:edSignature="sTHjoWH024QsMC1tcgm6tQfdguKIEa9FBRVuKC/Fbr5ZswbRc+llDx/HVsF/IvUPm5owBogQCBu8GPrxWLrkAA==" length="72380146" type="application/octet-stream"/>
-        </item>
-    <item>
-            <title>0.6.1</title>
-            <pubDate>Fri, 23 Oct 2026 22:57:09 +0000</pubDate>
-            <sparkle:version>601</sparkle:version>
-            <sparkle:shortVersionString>0.6.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<ul>
-<li>Minor bugfixes</li>
-</ul>]]></description>
-            <enclosure url="https://github.com/middleway-group/BusKit/releases/download/v0.6.1/BusKit-0.6.1-arm64.dmg" sparkle:edSignature="qGucI4hNu27UdogN6/s8T3oSSVNvbuYm5mXeidkItvUWEoSg7CJgK1Cy8faWtBK90hAnIguSCfQgbStMC3cPCQ==" length="71877307" type="application/octet-stream"/>
         </item>
         <item>
             <title>0.1.21</title>

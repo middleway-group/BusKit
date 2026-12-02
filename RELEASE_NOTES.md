@@ -12,6 +12,4 @@ Supported syntax (minimal Markdown subset):
 
 After a successful release, this file is reset to the placeholder below.
 -->
-
-- Azure libraries update
-- SwiftUI improvements
+- No notable changes.
