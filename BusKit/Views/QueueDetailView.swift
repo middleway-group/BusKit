@@ -336,11 +336,11 @@ private struct QueueSettingsCards: View {
         let maxBytes = Double(details.maxSizeMb) * 1_024 * 1_024
         guard maxBytes > 0 else { return ("0.0", "%") }
         let percent = max(0, 100 * (1 - (Double(details.sizeBytes) / maxBytes)))
-        return (String(format: "%.1f", percent), "%")
+        return (percent.formatted(.number.precision(.fractionLength(1))), "%")
     }
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        ScrollView(.horizontal) {
             HStack(spacing: 12) {
                 MetricCard(label: "Max Delivery Count", value: "\(details.maxDeliveryCount)", unit: "", accentColor: .orange)
                 MetricCard(label: "Current Size", value: currentSize.value, unit: currentSize.unit, accentColor: .blue)
@@ -354,6 +354,7 @@ private struct QueueSettingsCards: View {
             }
             .padding(.vertical, 2)
         }
+        .scrollIndicators(.hidden)
     }
 }
 
@@ -569,7 +570,8 @@ private struct QueueOverviewLink: View {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(copyValue, forType: .string)
                     withAnimation { copied = true }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                    Task {
+                        try? await Task.sleep(for: .seconds(1.5))
                         withAnimation { copied = false }
                     }
                 } label: {
@@ -594,9 +596,10 @@ private func queueFormatSize(_ bytes: Int64) -> (value: String, unit: String) {
     let kb: Double = 1_024
     let value = Double(bytes)
 
-    if value >= gb { return (String(format: "%.1f", value / gb), "GB") }
-    if value >= mb { return (String(format: "%.1f", value / mb), "MB") }
-    if value >= kb { return (String(format: "%.1f", value / kb), "KB") }
+    let fmt = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1))
+    if value >= gb { return ((value / gb).formatted(fmt), "GB") }
+    if value >= mb { return ((value / mb).formatted(fmt), "MB") }
+    if value >= kb { return ((value / kb).formatted(fmt), "KB") }
     return ("\(bytes)", "B")
 }
 
@@ -1641,7 +1644,8 @@ private struct PropRowView: View {
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(row.value, forType: .string)
                 withAnimation(.easeInOut(duration: 0.15)) { copied = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                Task {
+                    try? await Task.sleep(for: .seconds(1.5))
                     withAnimation(.easeInOut(duration: 0.15)) { copied = false }
                 }
             } label: {

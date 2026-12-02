@@ -298,7 +298,7 @@ private struct SettingsCards: View {
     }
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        ScrollView(.horizontal) {
             HStack(spacing: 12) {
                 MetricCard(label: "Current Size",
                            value: sizeStr.value, unit: sizeStr.unit,
@@ -322,6 +322,7 @@ private struct SettingsCards: View {
                 }
             }
         }
+        .scrollIndicators(.hidden)
     }
 }
 
@@ -438,9 +439,10 @@ private func formatBytes(_ bytes: Int64) -> (value: String, unit: String) {
     let mb: Double = 1_048_576
     let kb: Double = 1_024
     let d = Double(bytes)
-    if d >= gb { return (String(format: "%.1f", d / gb), "GB") }
-    if d >= mb { return (String(format: "%.1f", d / mb), "MB") }
-    if d >= kb { return (String(format: "%.1f", d / kb), "KB") }
+    let fmt = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1))
+    if d >= gb { return ((d / gb).formatted(fmt), "GB") }
+    if d >= mb { return ((d / mb).formatted(fmt), "MB") }
+    if d >= kb { return ((d / kb).formatted(fmt), "KB") }
     return ("\(bytes)", "B")
 }
 

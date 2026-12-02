@@ -645,7 +645,7 @@ struct SidebarView: View {
                     }
                     return
                 }
-                try? await Task.sleep(nanoseconds: 200_000_000)
+                try? await Task.sleep(for: .milliseconds(200))
                 guard !Task.isCancelled else { return }
                 debouncedSearchText = searchText
                 if hasCountFilter {
@@ -676,7 +676,7 @@ struct SidebarView: View {
                 // Allow a couple of run-loop cycles for SwiftUI to rebuild the
                 // List with all disclosure groups already expanded before we
                 // change the selection and explicitly scroll the row into view.
-                try? await Task.sleep(nanoseconds: 100_000_000) // ~100 ms
+                try? await Task.sleep(for: .milliseconds(100))
                 // Bail out if the user started a new search during the wait.
                 guard !Task.isCancelled, !isSearching, pendingRevealTarget == target else { return }
                 withAnimation(.easeOut(duration: 0.2)) {
@@ -1154,7 +1154,7 @@ struct SidebarView: View {
     /// resolves once fully complete and doesn't stream progress itself.
     private func pollPurgeProgress(target: SidebarSelection, isDLQ: Bool) async {
         while !Task.isCancelled {
-            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            try? await Task.sleep(for: .seconds(1))
             guard !Task.isCancelled else { return }
             switch target {
             case .queue(let q):

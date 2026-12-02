@@ -611,7 +611,7 @@ struct SendMessageSheet: View {
                     properties: buildProperties()
                 )
                 if intervalNs > 0 && i < count - 1 {
-                    try await Task.sleep(nanoseconds: intervalNs)
+                    try await Task.sleep(for: .nanoseconds(intervalNs))
                 }
             }
             let summary = count == 1

@@ -67,7 +67,8 @@ struct MessageBodyPanel: View {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(cachedBaseAttributed.string, forType: .string)
                         withAnimation { copied = true }
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                        Task {
+                            try? await Task.sleep(for: .seconds(1.5))
                             withAnimation { copied = false }
                         }
                     } label: {
@@ -207,7 +208,7 @@ struct MessageBodyPanel: View {
             return
         }
 
-        let base   = cachedBaseAttributed.mutableCopy() as! NSMutableAttributedString
+        let base   = NSMutableAttributedString(attributedString: cachedBaseAttributed)
         let str    = base.string
         let query  = debouncedSearchText
         var count  = 0

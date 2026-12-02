@@ -225,8 +225,9 @@ struct ChartLegend: View {
     }
 
     private func formatMetricValue(_ value: Double) -> String {
-        if value >= 1_000_000 { return String(format: "%.2fM", value / 1_000_000) }
-        if value >= 1_000 { return String(format: "%.2fk", value / 1_000) }
+        let fmt = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(2))
+        if value >= 1_000_000 { return "\((value / 1_000_000).formatted(fmt))M" }
+        if value >= 1_000 { return "\((value / 1_000).formatted(fmt))k" }
         return "\(Int(value))"
     }
 }

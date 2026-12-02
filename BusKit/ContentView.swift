@@ -35,7 +35,9 @@ struct ContentView: View {
                         SubscriptionDetailView(subscription: sub)
                             .id(sub.id)
                     case nil:
-                        Text("Select a queue or subscription")
+                        Text(grpc.connectionState == .connected
+                             ? "Select a queue or subscription"
+                             : "Connect to a Service Bus namespace to get started")
                             .foregroundStyle(.secondary)
                     }
                 }
