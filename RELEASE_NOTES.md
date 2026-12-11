@@ -12,4 +12,4 @@ Supported syntax (minimal Markdown subset):
 
 After a successful release, this file is reset to the placeholder below.
 -->
-- Minor UI fix: reserve space for bottom safe area inset in sidebar (some items were not visible)
+- No notable changes.

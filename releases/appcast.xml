@@ -3,6 +3,17 @@
     <channel>
         <title>BusKit</title>
     <item>
+            <title>0.6.5</title>
+            <pubDate>Fri, 11 Dec 2026 13:50:02 +0000</pubDate>
+            <sparkle:version>605</sparkle:version>
+            <sparkle:shortVersionString>0.6.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li>Minor UI fix: reserve space for bottom safe area inset in sidebar (some items were not visible)</li>
+</ul>]]></description>
+            <enclosure url="https://github.com/middleway-group/BusKit/releases/download/v0.6.5/BusKit-0.6.5-arm64.dmg" sparkle:edSignature="7IUU/apYYGUyNBZgLjwLygHEZpeWApQIPggqN/gKuhguYmR8DByLpxbIPQjjwIyE8WpAdezPknlOFggdzl1dBA==" length="77035583" type="application/octet-stream"/>
+        </item>
+    <item>
             <title>0.6.4</title>
             <pubDate>Wed, 02 Dec 2026 13:59:41 +0000</pubDate>
             <sparkle:version>604</sparkle:version>
@@ -24,19 +35,6 @@
 <li>Minor UI updates</li>
 </ul>]]></description>
             <enclosure url="https://github.com/middleway-group/BusKit/releases/download/v0.6.3/BusKit-0.6.3-arm64.dmg" sparkle:edSignature="inkwI8CClV7DZUwoDziogCiTlOFkSyfeH8Jihg0NKkepge0oirAwIduCU5/qS2D/Q5FKOhJiM2eghZcdA1YzBQ==" length="72365942" type="application/octet-stream"/>
-        </item>
-    <item>
-            <title>0.6.2</title>
-            <pubDate>Sat, 24 Oct 2026 15:10:15 +0000</pubDate>
-            <sparkle:version>602</sparkle:version>
-            <sparkle:shortVersionString>0.6.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<ul>
-<li>Added &quot;Send Message&quot; button to the message toolbar for the queues</li>
-<li>Added &quot;Auto-Refresh&quot; button to the app status bar (_experimental support_)</li>
-<li>Updated docs and test coverage</li>
-</ul>]]></description>
-            <enclosure url="https://github.com/middleway-group/BusKit/releases/download/v0.6.2/BusKit-0.6.2-arm64.dmg" sparkle:edSignature="sTHjoWH024QsMC1tcgm6tQfdguKIEa9FBRVuKC/Fbr5ZswbRc+llDx/HVsF/IvUPm5owBogQCBu8GPrxWLrkAA==" length="72380146" type="application/octet-stream"/>
         </item>
         <item>
             <title>0.1.21</title>
