@@ -634,6 +634,11 @@ struct SidebarView: View {
             // this, stale row text (e.g. "Topics") can be left behind visually
             // after searching, collapsing, or expanding.
             .id("\(isSearching)-\(hasCountFilter)")
+            // The sidebar's NSScrollView ignores the bottom safeAreaInset used by
+            // the status bar, so reserve its height so the last row can scroll clear.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Color.clear.frame(height: 22)
+            }
             .task(id: filterTaskID) {
                 // Debounce: wait for a short pause in typing before committing
                 // the query used for filtering. Cancelled automatically by
